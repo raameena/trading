@@ -13,6 +13,14 @@ Each of the three groups and the Core benchmark is tested under three rules: **A
 
 Assumed weights: 25% FZILX, 25% VOO, 25% QQQ, 12.5% each added position (core-only benchmark equal weights). Adjust in config.json. Each backtest independently gets the same initial contribution and deposits; never add simulated account balances together.
 
+## Simulation capital and time window
+
+- **Starting amount: $1,100 per hypothetical portfolio.** This is not $11,000.
+- **Time horizon: the latest 504 trading sessions (approximately two years)** for bot comparisons, rather than the full 2020-to-present interval.
+- **Additional contributions:** $250 every 10 trading sessions, separate from the initial $1,100. Over 504 sessions this amounts to $13,600 total contributed ($1,100 + 50 × $250), if data is complete.
+- Longer historical data since 2020 is retained for standalone asset statistics. These rolling historical statistics should not be mistaken for the two-year portfolio backtest.
+- This is a single latest-two-year historical window, not yet a walk-forward study across every possible two-year entry date.
+
 ## Run on your Mac
 
 ```bash
@@ -43,4 +51,4 @@ python report.py
 
 Statistics are **historical**, not predictions or probability guarantees. Adjusted closes approximate total return; FZILX is a mutual fund with one daily NAV. This simulation permits fractional shares and ignores taxes, spreads, market impact and interest on idle cash. Rolling samples overlap. Recovered-dip calculations exclude unresolved dips. There is selection bias from choosing surviving tickers today. Real execution will differ. No validated economic/news forecasting model has been implemented.
 
-The config starts at a **hypothetical $1,100** and adds **$250 every 10 trading sessions**. Change these values to suit the experiment; changing them does not invest money.
+The config starts at a **hypothetical $1,100** and adds **$250 every 10 trading sessions**. Set `backtest_sessions` to choose the number of trading sessions in the portfolio study. Change these values to suit the experiment; changing them does not invest money.
