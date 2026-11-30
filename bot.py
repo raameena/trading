@@ -94,25 +94,28 @@ def main():
     a=argparse.ArgumentParser();a.add_argument("--config",default="config.json");a.add_argument("--csv");a.add_argument("--out",default="reports")
     args=a.parse_args();config=json.loads(Path(args.config).read_text())
     prices=prices_load(config,args.csv);out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+    sessions=int(config.get("backtest_sessions",504))
+    if sessions<2 or sessions>len(prices):raise ValueError("Invalid backtest_sessions; must be between 2 and available price observations.")
+    backtest_prices=prices.tail(sessions)
     asset_metrics(prices).to_csv(out/"asset_metrics.csv",index=False)
     prices.pct_change().corr().to_csv(out/"correlation.csv")
     summary=[];daily_rows=[];trade_rows=[]
     for name,weights in config["portfolios"].items():
         for mode in "ABC":
-            d,t,s=simulate(prices,weights,mode,config)
+            d,t,s=simulate(backtest_prices,weights,mode,config)
             label=name+"_"+mode;summary.append(dict(portfolio=name,strategy=mode,bot=label,**s))
             daily_rows.append(d.assign(bot=label).reset_index(names="date"))
             trade_rows.append(t.assign(bot=label))
     for ticker in prices.columns:
         for mode in "ABC":
-            _,_,s=simulate(prices,{ticker:1.},mode,config)
+            _,_,s=simulate(backtest_prices,{ticker:1.},mode,config)
             summary.append(dict(portfolio=ticker,strategy=mode,bot=ticker+"_"+mode,**s))
     result=pd.DataFrame(summary)
     result.to_csv(out/"portfolio_summary.csv",index=False)
     result[result.portfolio.isin(prices.columns)].to_csv(out/"strategy_comparison.csv",index=False)
     pd.concat(daily_rows,ignore_index=True).to_csv(out/"portfolio_daily_values.csv",index=False)
     pd.concat(trade_rows,ignore_index=True).to_csv(out/"portfolio_trades.csv",index=False)
-    (out/"run_metadata.json").write_text(json.dumps(dict(source="User CSV" if args.csv else "Yahoo Finance",first=str(prices.index[0].date()),last=str(prices.index[-1].date()),observations=len(prices)),indent=2))
+    (out/"run_metadata.json").write_text(json.dumps(dict(source="User CSV" if args.csv else "Yahoo Finance",first=str(backtest_prices.index[0].date()),last=str(backtest_prices.index[-1].date()),observations=len(backtest_prices),history_first=str(prices.index[0].date()),history_last=str(prices.index[-1].date()),history_observations=len(prices),starting_capital=config["initial_cash"],contribution=config["contribution"],contribution_every_sessions=config["contribution_every_sessions"]),indent=2))
     print(result[result.portfolio.isin(config["portfolios"])].round(4).to_string(index=False))
     print("Detailed CSV reports in",out)
 
