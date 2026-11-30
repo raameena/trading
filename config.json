@@ -1,6 +1,6 @@
 {
   "start": "2020-01-01",
-  "initial_cash": 500,
+  "initial_cash": 1100,
   "contribution": 250,
   "contribution_every_sessions": 10,
   "trading_fee_bps": 0,
