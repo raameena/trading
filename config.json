@@ -1,0 +1,38 @@
+{
+  "start": "2020-01-01",
+  "initial_cash": 500,
+  "contribution": 250,
+  "contribution_every_sessions": 10,
+  "trading_fee_bps": 0,
+  "dip_threshold": 0.1,
+  "exit_drawdown": 0.15,
+  "reentry_rebound": 0.05,
+  "portfolios": {
+    "Tech1": {
+      "FZILX": 0.25,
+      "VOO": 0.25,
+      "QQQ": 0.25,
+      "MSFT": 0.125,
+      "NVDA": 0.125
+    },
+    "Tech2": {
+      "FZILX": 0.25,
+      "VOO": 0.25,
+      "QQQ": 0.25,
+      "SOXX": 0.125,
+      "TSM": 0.125
+    },
+    "Tech3": {
+      "FZILX": 0.25,
+      "VOO": 0.25,
+      "QQQ": 0.25,
+      "CRWD": 0.125,
+      "ANET": 0.125
+    },
+    "Core": {
+      "FZILX": 0.3333333333333333,
+      "VOO": 0.3333333333333333,
+      "QQQ": 0.3333333333333333
+    }
+  }
+}
