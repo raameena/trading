@@ -1,24 +1,26 @@
 # Technology historical backtest report
 
-**Price dates:** 2020-01-02 to 2026-11-27 (1736 trading sessions).
+**Portfolio simulation:** 2024-11-22 to 2026-11-27 (504 trading sessions, approximately two years).
+**Separate historical asset statistics:** 2020-01-02 to 2026-11-27.
+**Starting capital in each hypothetical simulation:** $1,100. **Additional contributions:** $250 every 10 trading sessions.
 **Source:** Yahoo Finance. Historical results, not future forecasts.
 
 ## Portfolio strategy results
 
 | Portfolio | Strategy | Ending value | Deposits | Net profit before tax | TWR | Maximum drawdown | Volatility | Trades |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Tech1 | A | $99,026.52 | $44,350.00 | $54,676.52 | 312.6% | -35.5% | 26.8% | 364 |
-| Tech1 | B | $100,878.96 | $44,350.00 | $56,528.96 | 337.4% | -37.9% | 27.9% | 870 |
-| Tech1 | C | $95,338.66 | $44,350.00 | $50,988.66 | 371.3% | -36.8% | 23.8% | 928 |
-| Tech2 | A | $86,978.85 | $44,350.00 | $42,628.85 | 201.4% | -31.6% | 23.6% | 384 |
-| Tech2 | B | $88,428.77 | $44,350.00 | $44,078.77 | 218.3% | -34.6% | 24.8% | 870 |
-| Tech2 | C | $76,664.45 | $44,350.00 | $32,314.45 | 212.1% | -38.1% | 21.6% | 932 |
-| Tech3 | A | $111,437.05 | $44,350.00 | $67,087.05 | 379.5% | -30.2% | 25.8% | 402 |
-| Tech3 | B | $111,793.79 | $44,350.00 | $67,443.79 | 389.0% | -32.6% | 26.6% | 870 |
-| Tech3 | C | $84,801.64 | $44,350.00 | $40,451.64 | 294.9% | -31.9% | 22.3% | 950 |
-| Core | A | $73,577.12 | $44,350.00 | $29,227.12 | 136.0% | -28.6% | 19.1% | 169 |
-| Core | B | $73,965.93 | $44,350.00 | $29,615.93 | 142.3% | -31.6% | 20.4% | 522 |
-| Core | C | $71,086.72 | $44,350.00 | $26,736.72 | 174.8% | -30.7% | 18.3% | 536 |
+| Tech1 | A | $15,064.45 | $13,600.00 | $1,464.45 | 30.6% | -16.1% | 17.3% | 85 |
+| Tech1 | B | $14,972.95 | $13,600.00 | $1,372.95 | 28.2% | -19.0% | 20.5% | 255 |
+| Tech1 | C | $14,951.98 | $13,600.00 | $1,351.98 | 23.9% | -18.0% | 17.5% | 268 |
+| Tech2 | A | $16,136.17 | $13,600.00 | $2,536.17 | 47.2% | -20.0% | 21.3% | 69 |
+| Tech2 | B | $16,216.06 | $13,600.00 | $2,616.06 | 47.1% | -22.0% | 24.7% | 255 |
+| Tech2 | C | $15,123.09 | $13,600.00 | $1,523.09 | 34.2% | -24.8% | 21.9% | 274 |
+| Tech3 | A | $17,113.59 | $13,600.00 | $3,513.59 | 54.0% | -17.2% | 20.5% | 97 |
+| Tech3 | B | $16,972.80 | $13,600.00 | $3,372.80 | 50.7% | -21.6% | 23.5% | 255 |
+| Tech3 | C | $15,288.71 | $13,600.00 | $1,688.71 | 30.9% | -19.5% | 20.6% | 281 |
+| Core | A | $15,452.49 | $13,600.00 | $1,852.49 | 34.6% | -11.7% | 14.3% | 22 |
+| Core | B | $15,361.05 | $13,600.00 | $1,761.05 | 32.2% | -17.7% | 18.2% | 153 |
+| Core | C | $15,003.27 | $13,600.00 | $1,403.27 | 26.4% | -16.9% | 16.6% | 156 |
 
 ## Individual asset history
 
@@ -36,6 +38,7 @@
 
 ## Interpretation notes
 
+- **Each experiment is separate.** The account starts with $1,100, but total deposits also include recurring $250 contributions; do not confuse total deposits with the starting investment.
 - **TWR** measures invested strategy growth largely independently of deposits; **net profit** is ending value minus total deposits and is not the same as TWR.
 - Recovery durations exclude ongoing drawdowns. Check unresolved dips in asset_metrics.csv.
 - Repeating overlapping historical windows does **not** establish reliable probabilities for future dips.

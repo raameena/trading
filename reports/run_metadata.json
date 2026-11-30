@@ -1,6 +1,12 @@
 {
   "source": "Yahoo Finance",
-  "first": "2020-01-02",
+  "first": "2024-11-22",
   "last": "2026-11-27",
-  "observations": 1736
+  "observations": 504,
+  "history_first": "2020-01-02",
+  "history_last": "2026-11-27",
+  "history_observations": 1736,
+  "starting_capital": 1100,
+  "contribution": 250,
+  "contribution_every_sessions": 10
 }
