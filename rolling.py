@@ -53,7 +53,7 @@ def generate_windows(prices, config, step=21):
                     # ending wealth / total deposits - 1.
                     rec["gain_over_deposits"] = result["profit_over_contributions"]
                     rec["twr"] = result["time_weighted_return"]
-                    rec["net_loss"] = bool(result["profit"] < 0)
+                    rec["net_loss"] = bool(result["profit"] < -0.005)  # Ignore sub-cent floating-point noise
                     for target in TARGETS:
                         code = str(int(target * 100))
                         rec["hit_profit_" + code] = bool(rec["gain_over_deposits"] >= target)
