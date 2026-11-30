@@ -13,6 +13,37 @@ Each of the three groups and the Core benchmark is tested under three rules: **A
 
 Assumed weights: 25% FZILX, 25% VOO, 25% QQQ, 12.5% each added position (core-only benchmark equal weights). Adjust in config.json. Each backtest independently gets the same initial contribution and deposits; never add simulated account balances together.
 
+## Rolling 2-, 3-, and 5-month research (new)
+
+The `rolling.py` script runs **many monthly-spaced historical starting points** rather than just the newest two-year window. It reuses Tech1/Tech2/Tech3, Core benchmark, and A/B/C rules from `bot.py`. It models **$1,100 initially plus $250 every 10 trading sessions**, independently for each scenario.
+
+```bash
+git pull origin main
+python -m unittest discover -v
+python rolling.py
+```
+
+For local adjusted-close data: `python rolling.py --csv adjusted_prices.csv`.
+
+Results are saved to:
+- `reports/ROLLING_REPORT.md`: readable breakdown by horizon, target-hit rates, risks, and most recent completed historical windows.
+- `reports/rolling_summary.csv`: 36 rows (4 portfolios × 3 strategies × 3 horizons) with medians, worst observed outcomes, maximum drawdowns, historical loss frequencies, and +10/+20/+40/+60/+100% historical hit frequencies measured both by profit divided by deposits and by time-weighted returns.
+- `reports/rolling_windows.csv`: individual replay window records for auditing and plots.
+
+**Capital contributed during each horizon** under this model:
+- 2 months / 42 sessions: $2,100 ($1,100 + four $250 deposits).
+- 3 months / 63 sessions: $2,600 ($1,100 + six $250 deposits).
+- 5 months / 105 sessions: $3,600 ($1,100 + ten $250 deposits).
+
+Each start date is sampled approximately 21 trading sessions apart (plus the latest starting point). Windows overlap: their hit frequencies are **not forecasts or independent probabilities**. Outcomes are **past hypothetical results**, not Feb/Apr 2027 predictions. Target percentages referring to profit over total deposits differ from time-weighted market returns. Prices, tax and fee assumptions follow `bot.py`. The implementation has no brokerage connection.
+
+To push the generated results (which are normally Git-ignored):
+```bash
+git add -f reports/ROLLING_REPORT.md reports/rolling_summary.csv reports/rolling_windows.csv
+git commit -m "Add 2-3-5 month rolling backtest results"
+git push origin main
+```
+
 ## Simulation capital and time window
 
 - **Starting amount: $1,100 per hypothetical portfolio.** This is not $11,000.
