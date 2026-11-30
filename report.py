@@ -11,7 +11,9 @@ def main():
     a=pd.read_csv(root/"asset_metrics.csv")
     m=json.loads((root/"run_metadata.json").read_text())
     lines=["# Technology historical backtest report","",
-        f"**Price dates:** {m['first']} to {m['last']} ({m['observations']} trading sessions).",
+        f"**Portfolio simulation:** {m['first']} to {m['last']} ({m['observations']} trading sessions, approximately two years).",
+        f"**Separate historical asset statistics:** {m.get('history_first',m['first'])} to {m.get('history_last',m['last'])}.",
+        f"**Starting capital in each hypothetical simulation:** ${m.get('starting_capital',1100):,.0f}. **Additional contributions:** ${m.get('contribution',250):,.0f} every {m.get('contribution_every_sessions',10)} trading sessions.",
         f"**Source:** {m['source']}. Historical results, not future forecasts.","",
         "## Portfolio strategy results","",
         "| Portfolio | Strategy | Ending value | Deposits | Net profit before tax | TWR | Maximum drawdown | Volatility | Trades |",
@@ -24,6 +26,7 @@ def main():
     for _,r in a.iterrows():
         lines.append(f"| {r.ticker} | {fmt(r['1y_historical_median'])} | {fmt(r['2y_historical_median'])} | {fmt(r.volatility)} | {fmt(r.max_drawdown)} | {fmt(r['3m_dip_10_historical_frequency'])} | {r.median_peak_recovery_sessions if pd.notna(r.median_peak_recovery_sessions) else 'unavailable'} |")
     lines+=["","## Interpretation notes","",
+       "- **Each experiment is separate.** The account starts with $1,100, but total deposits also include recurring $250 contributions; do not confuse total deposits with the starting investment.",
        "- **TWR** measures invested strategy growth largely independently of deposits; **net profit** is ending value minus total deposits and is not the same as TWR.",
        "- Recovery durations exclude ongoing drawdowns. Check unresolved dips in asset_metrics.csv.",
        "- Repeating overlapping historical windows does **not** establish reliable probabilities for future dips.",
